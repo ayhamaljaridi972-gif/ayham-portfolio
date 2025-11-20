@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Eng. Ayham Aljridi — Smart Systems Developer</title>
+<link rel="icon" href="images/صورة واتساب بتاريخ 1447-04-16 في 16.02.43_2ccfc819.jpg">
+<style>
+:root{
+  --transition:0.35s;
+  --accent:#00e0ff;
+  --muted:#9aa6b2;
+  --dark-bg:#07080a;
+  --card:#0f1720;
+  --light-bg:#f7fbff;
+  --light-card:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, "Segoe UI";}
+a{color:inherit}
+.container{max-width:1100px;margin:20px auto;padding:18px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:64px;height:64px;border-radius:12px;border:3px solid rgba(0,224,255,0.08)}
+.brand h1{margin:0;font-size:20px;color:var(--accent)}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;background:var(--accent);color:#041016;font-weight:700}
+.icon-btn{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:8px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:24px;margin-top:18px;align-items:center}
+.card{border-radius:14px;padding:18px;backdrop-filter:blur(6px);position:relative}
+.dark .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#eaf6ff}
+.light .card{background:rgba(255,255,255,0.9);color:#071018}
+.dark{background:var(--dark-bg);color:#eaf6ff;min-height:100vh}
+.light{background:var(--light-bg);color:#071018;min-height:100vh}
+.hero .intro h2{margin:0;font-size:30px}
+.hero .intro p{color:var(--muted);margin-top:10px;line-height:1.6}
+.profile{display:flex;flex-direction:column;align-items:center;gap:12px}
+.photo{width:360px;height:360px;border-radius:14px;overflow:hidden;border:3px solid rgba(0,224,255,0.06)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.svc{display:flex;gap:12px;align-items:flex-start}
+.svc .ico{width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.proj{border-radius:12px;padding:10px}
+.form{margin-top:12px}
+.input, textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);outline:none}
+textarea{min-height:120px}
+.footer{margin-top:18px;text-align:center;color:var(--muted);padding:18px}
+
+/* responsive */
+@media(max-width:980px){.hero{grid-template-columns:1fr}.projects{grid-template-columns:repeat(2,1fr)}.photo{width:320px;height:320px}}
+@media(max-width:620px){.projects{grid-template-columns:1fr}.brand h1{font-size:16px}}
+
+.bg-rotator{position:fixed;inset:0;z-index:-1;transition:background var(--transition);background-size:cover;background-position:center}
+</style>
+</head>
+<body class="dark" id="page">
+<div class="bg-rotator" id="bg"></div>
+<div class="container">
+  <header class="header">
+    <div class="brand">
+      <img id="brandImg" src="images/صورة واتساب بتاريخ 1447-04-16 في 16.02.43_2ccfc819.jpg" alt="profile">
+      <div>
+        <h1 id="brandName">Eng. Ayham Aljridi</h1>
+        <div id="brandTag" style="font-size:13px;color:var(--muted)">Smart Systems Developer</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme">🌗</button>
+      <button class="icon-btn" id="langToggle" title="Switch language">EN/ع</button>
+      <a class="btn" href="#request" id="ctaBtn">Request a system</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card intro">
+        <h2 id="heroTitle">أحوّل الأفكار إلى أنظمة ذكية</h2>
+        <p id="heroSub">مهندس نظم ومطور برمجيات — بناء حلول ويب وتطبيقات سطح المكتب ونظم ذكية قابلة للتشغيل عمليًا.</p>
+        <div style="margin-top:12px">
+          <button class="btn" onclick="document.getElementById('request').scrollIntoView()">اطلب نظامك الآن</button>
+          <button class="icon-btn" onclick="document.getElementById('projects').scrollIntoView()">عرض المشاريع</button>
+        </div>
+        <p style="color:var(--muted);margin-top:12px">نستقبل أوصاف المشاريع عبر النموذج. سيتم الرد خلال 24 ساعة.</p>
+      </div>
+
+      <aside class="card profile">
+        <div class="photo"><img id="profilePhoto" src="images/صورة واتساب بتاريخ 1447-04-16 في 16.02.44_ca212c0e.jpg" alt="profile"></div>
+        <div style="text-align:center">
+          <div id="roleTxt" style="color:var(--accent);font-weight:700">Eng. Ayham Aljridi — Smart Systems Developer</div>
+          <div style="margin-top:8px;color:var(--muted)">Email: <a id="mail" href="mailto:ayhamaljridi378@gmail.com">ayhamaljridi378@gmail.com</a></div>
+          <div style="margin-top:8px">
+            <a class="icon-btn" href="https://wa.me/967771381814" target="_blank">WhatsApp</a>
+            <a class="icon-btn" href="https://www.instagram.com/ayhamaljridi378/" id="tgLink">instagram</a>
+            <a class="icon-btn" href="#" id="gitLink">GitHub</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="card" style="margin-top:18px">
+      <h3>About — من أنا</h3>
+      <p id="aboutText">أيهم ناصر أحمد الجريدي — طالب في تكنولوجيا المعلومات بجامعة العلوم والتكنولوجيا. أعمل على تطوير أنظمة قواعد بيانات، برمجة بايثون وجافا، وتصميم الشبكات.</p>
+    </section>
+
+    <section id="services" class="card services">
+      <div>
+        <h3>Services — الخدمات</h3>
+        <div class="svc"><div class="ico">DB</div><div><h4>أنظمة قواعد البيانات</h4><p style="color:var(--muted)">تصميم قواعد بيانات MySQL وربطها بالتطبيقات.</p></div></div>
+        <div class="svc"><div class="ico">NW</div><div><h4>تصميم الشبكات</h4><p style="color:var(--muted)">تصميم شبكات عبر Packet Tracer: VLAN, Routing وغيرها.</p></div></div>
+        <div class="svc"><div class="ico">AI</div><div><h4>نظام حضور بالوجه</h4><p style="color:var(--muted)">تطبيق سطح مكتب لتسجيل الحضور وحساب ساعات العمل.</p></div></div>
+      </div>
+      <div>
+        <h3>Skills — المهارات</h3>
+        <ul style="color:var(--muted);line-height:1.8">
+          <li>Python, Java, C++</li><li>MySQL, MS Access</li><li>HTML, CSS, JavaScript</li><li>Cisco Packet Tracer, Wireshark</li><li>Photoshop</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="card">
+      <h3>Projects — المشاريع</h3>
+      <div class="projects">
+        <div class="proj card"><img src="images/صورة واتساب بتاريخ 1447-04-16 في 16.02.46_484e7607.jpg"><h5>نظام إدارة الموظفين</h5><p style="color:var(--muted)">تطبيق سطح مكتب لتسجيل الحضور والرواتب (Python & MySQL).</p></div>
+        <div class="proj card"><img src="images/project2.svg"><h5>شبكة مكتب افتراضية</h5><p style="color:var(--muted)">تصميم شبكة متعددة الفروع باستخدام Packet Tracer.</p></div>
+        <div class="proj card"><img src="images/project3.svg"><h5>موقع طلب مشاريع</h5><p style="color:var(--muted)">موقع ثابت لعرض الخدمات واستقبال الطلبات.</p></div>
+      </div>
+    </section>
+
+    <section id="request" class="card">
+      <h3>Request a System — طلب نظام</h3>
+      <p style="color:var(--muted)">املأ النموذج أدناه بدقة حتى أتمكن من تقدير التكلفة والمدة.</p>
+      <div class="form">
+        <input id="name" class="input" placeholder="الاسم الكامل / Full name">
+        <input id="email" class="input" placeholder="البريد الإلكتروني / Email" style="margin-top:8px">
+        <input id="type" class="input" placeholder="نوع النظام / System type (e.g. POS, Attendance)" style="margin-top:8px">
+        <textarea id="desc" class="input" placeholder="وصف مختصر للمشروع / Brief description" style="margin-top:8px"></textarea>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <button class="btn" onclick="submitRequest()">Send Request — إرسال</button>
+          <div style="color:var(--muted)">ستتلقى ردًا خلال 24 ساعة.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">© 2025 Eng. Ayham Aljridi — All rights reserved</footer>
+  </main>
+</div>
+
+<script>
+// background lists (relative)
+const darkBgs = ['images/bg_dark_1.svg','images/bg_dark_2.svg','images/bg_dark_3.svg'];
+const lightBgs = ['images/bg_light_1.svg','images/bg_light_2.svg','images/bg_light_3.svg'];
+let theme = 'dark';
+let bgIndex = 0;
+const bgEl = document.getElementById('bg');
+
+function applyBg(){
+  const list = (theme==='dark')? darkBgs : lightBgs;
+  bgEl.style.backgroundImage = `url('${list[bgIndex]}')`;
+}
+applyBg();
+setInterval(()=>{ bgIndex = (bgIndex+1) % 3; applyBg(); }, 4000); // change every 4s
+
+// theme toggle
+const page = document.getElementById('page');
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  if(theme==='dark'){ theme='light'; page.className='light'; } else { theme='dark'; page.className='dark'; }
+  applyBg();
+});
+
+// language toggle (simple)
+let lang = 'ar';
+const enMap = {
+  'heroTitle':'Transforming ideas into smart systems',
+  'heroSub':'IT student & developer — I build practical systems: desktop apps, web, and smart solutions.',
+  'ctaBtn':'Request a system',
+  'brandName':'Eng. Ayham Aljridi',
+  'brandTag':'Smart Systems Developer',
+  'aboutTitle':'About',
+  'aboutText':'Ayham N. A. Al-Juraidi — IT student at University of Science and Technology. Skilled in Python, Java, databases, and Cisco networking.'
+};
+document.getElementById('langToggle').addEventListener('click', ()=>{
+  if(lang==='ar'){ lang='en'; // switch to english
+    document.getElementById('heroTitle').textContent = enMap.heroTitle;
+    document.getElementById('heroSub').textContent = enMap.heroSub;
+    document.getElementById('ctaBtn').textContent = enMap.ctaBtn;
+    document.getElementById('brandName').textContent = enMap.brandName;
+    document.getElementById('brandTag').textContent = enMap.brandTag;
+    document.getElementById('aboutText').textContent = enMap.aboutText;
+    document.documentElement.dir = 'ltr';
+  } else { lang='ar';
+    location.reload();
+  }
+});
+
+// submit request using mailto
+function submitRequest(){
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const type = document.getElementById('type').value.trim();
+  const desc = document.getElementById('desc').value.trim();
+  if(!name || !email || !desc){ alert('Please fill name, email and description / الرجاء تعبئة الاسم والبريد والوصف'); return; }
+  const subject = encodeURIComponent('New Project Request from '+name);
+  const body = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nType: '+type+'\n\nDescription:\n'+desc);
+  window.location.href = 'mailto:ayhamaljridi378@gmail.com?subject='+subject+'&body='+body;
+}
+
+// create placeholder project svg images
+const proj1 = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#071018"/><text x="50%" y="50%" fill="#00e0ff" font-size="20" text-anchor="middle">Project 1</text></svg>`;
+const proj2 = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#0a2633"/><text x="50%" y="50%" fill="#7bd3ff" font-size="20" text-anchor="middle">Project 2</text></svg>`;
+const proj3 = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#072033"/><text x="50%" y="50%" fill="#00e0ff" font-size="20" text-anchor="middle">Project 3</text></svg>`;
+
+function saveSVG(filename, data){
+  // not necessary but kept for clarity
+}
+</script>
+</body>
+</html>
